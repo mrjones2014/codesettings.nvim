@@ -1,11 +1,11 @@
 # Benchmark Results
 
-*Generated: 2026-09-18 12:35:40*
+*Generated: 2026-12-01 19:17:19*
 
 ## Summary
 
 | Benchmark | Iterations | Time/Op | Ops/Sec |
 |-----------|------------|---------|---------|
-| Load and parse VS Code settings.json including bracketed keys | 10000 | 223.02 µs | 4484 |
-| Get a specific LSP schema out of the json | 10000 | 143.42 µs | 6973 |
-| Parse and expand all JSON schemas for jsonls integration | 1000 | 71.83 ms | 14 |
+| Load and parse VS Code settings.json including bracketed keys | 10000 | 183.33 µs | 5455 |
+| Get a specific LSP schema out of the json | 10000 | 123.49 µs | 8098 |
+| Parse and expand all JSON schemas for jsonls integration | 1000 | 58.20 ms | 17 |
