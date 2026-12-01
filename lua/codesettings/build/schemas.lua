@@ -15,7 +15,7 @@ M.index = {
     schema = 'https://raw.githubusercontent.com/microsoft/vscode/main/extensions/css-language-features/package.json',
     nls = 'https://raw.githubusercontent.com/microsoft/vscode/main/extensions/css-language-features/package.nls.json',
   },
-  dartls = 'https://raw.githubusercontent.com/Dart-Code/Dart-Code/master/package.json',
+  dartls = 'https://raw.githubusercontent.com/Dart-Code/Dart-Code/refs/heads/master/extensions/dart/package.json',
   denols = 'https://raw.githubusercontent.com/denoland/vscode_deno/main/package.json',
   elixirls = 'https://raw.githubusercontent.com/elixir-lsp/vscode-elixir-ls/master/package.json',
   elmls = 'https://raw.githubusercontent.com/elm-tooling/elm-language-client-vscode/master/package.json',

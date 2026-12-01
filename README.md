@@ -31,7 +31,7 @@ to `vim.lsp.config()` (or any way you configure LSP).
 - [x] [bashls](https://github.com/bash-lsp/bash-language-server/tree/master/vscode-client/package.json)
 - [x] [clangd](https://github.com/clangd/vscode-clangd/tree/master/package.json)
 - [x] [cssls](https://github.com/microsoft/vscode/tree/main/extensions/css-language-features/package.json) (supports i18n)
-- [x] [dartls](https://github.com/Dart-Code/Dart-Code/tree/master/package.json)
+- [x] [dartls](https://github.com/Dart-Code/Dart-Code/refs/heads/tree/master/extensions/dart/package.json)
 - [x] [denols](https://github.com/denoland/vscode_deno/tree/main/package.json)
 - [x] [elixirls](https://github.com/elixir-lsp/vscode-elixir-ls/tree/master/package.json)
 - [x] [elmls](https://github.com/elm-tooling/elm-language-client-vscode/tree/master/package.json)
