@@ -12433,7 +12433,7 @@
 ---@class lsp.jdtls.Settings
 -- Optional formatter profile name from the Eclipse formatter settings.
 ---@field profile string?
--- Specifies the url or file path to the [Eclipse formatter xml settings](https://github.com/redhat-developer/vscode-java/wiki/Formatter-settings).
+-- Specifies the url or file path to the [Eclipse formatter xml settings](https://github.com/redhat-developer/vscode-java/wiki/Formatter-settings). Don't have one yet? [Generate a starter file](command:java.open.formatter.settings) seeded from the current formatter settings.
 ---@field url string?
 
 ---@class lsp.jdtls.Format
