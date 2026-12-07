@@ -74,17 +74,54 @@ function M.delete_file(f)
   vim.uv.fs_unlink(f)
 end
 
----Fetch URL content
+---Fetch URL content, retrying transient failures such as HTTP 429 rate limiting.
 ---@param url string
+---@param opts? { attempts?: integer, timeout?: integer } attempts defaults to 5, timeout (seconds) defaults to 30
 ---@return string
-function M.fetch(url)
-  local fd = io.popen(string.format('curl -s -k %q', url))
-  if not fd then
-    error(('Could not download %s'):format(url))
+function M.fetch(url, opts)
+  opts = opts or {}
+  local max_attempts = opts.attempts or 5
+  local timeout = opts.timeout or 30
+  local err = 'empty response'
+  local attempt = 0
+
+  while attempt < max_attempts do
+    attempt = attempt + 1
+    local res = vim
+      .system({
+        'curl',
+        '-fsSL',
+        '--compressed',
+        '--max-time',
+        tostring(timeout),
+        '--user-agent',
+        'codesettings.nvim-build',
+        url,
+      }, { text = true })
+      :wait()
+
+    if res.code == 0 and res.stdout ~= '' then
+      return res.stdout
+    end
+
+    err = vim.trim(res.stderr or '')
+    if err == '' then
+      err = 'empty response'
+    end
+
+    -- Only retry transient failures; a 404 means the URL needs fixing by hand.
+    local status = tonumber(err:match('returned error: (%d+)'))
+    local retryable = status == nil or status == 429 or status >= 500
+
+    if attempt < max_attempts and retryable then
+      -- exponential backoff: 2s, 4s, 8s, 16s
+      vim.uv.sleep(2 ^ attempt * 1000)
+    else
+      break
+    end
   end
-  local ret = fd:read('*a')
-  fd:close()
-  return ret
+
+  error(('Failed to fetch %s after %d attempt(s): %s'):format(url, attempt, err))
 end
 
 ---Convert a TOML string to a Lua table using remarshal;

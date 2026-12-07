@@ -241,28 +241,45 @@ function M.fetch_schema(schema)
   return ret
 end
 
----THIS WILL CALL `os.exit(1)` IF A SCHEMA CANNOT BE FETCHED.
+---Fetch and format a single schema as JSON.
+---@param s CodesettingsSchemaFile
+---@return string
+local function fetch_schema_json(s)
+  return BuildUtil.json_format(M.fetch_schema(s))
+end
+
+---Fetch a schema unless it already exists on disk (always when `force` is set).
+---Nothing is written to disk, so a failure leaves the existing files intact.
+---@param force boolean?
+---@return table<string, string> map of server name to formatted JSON
+local function collect_schemas(force)
+  local schemas = BuildUtil.get_schemas()
+  local names = vim.tbl_keys(schemas)
+  table.sort(names)
+  local ret = {}
+  for _, name in ipairs(names) do
+    local s = schemas[name]
+    if force or not Util.exists(s.schema_path) then
+      print(('Generating schema for %s'):format(name))
+      local ok, json = pcall(fetch_schema_json, s)
+      if not ok then
+        error(('Could not fetch schema for %s (%s): %s'):format(name, s.schema_url, json), 0)
+      end
+      ret[name] = json
+    end
+  end
+  return ret
+end
+
 ---This is only meant to be called from a build script!
-function M.update_schemas()
+---@param force boolean? fetch even if the schema already exists
+function M.update_schemas(force)
   if #arg == 0 then
     error('This function is part of a build tool and should not be called directly!')
   end
 
-  local schemas = BuildUtil.get_schemas()
-  local names = vim.tbl_keys(schemas)
-  table.sort(names)
-  for _, name in ipairs(names) do
-    local s = schemas[name]
-    print(('Generating schema for %s'):format(name))
-
-    if not Util.exists(s.schema_path) then
-      local ok, schema = pcall(M.fetch_schema, s)
-      if ok then
-        BuildUtil.write_file(s.schema_path, BuildUtil.json_format(schema))
-      else
-        os.exit(1)
-      end
-    end
+  for name, json in pairs(collect_schemas(force)) do
+    BuildUtil.write_file(BuildUtil.schema_path(name), json)
   end
 end
 
@@ -305,44 +322,74 @@ local function flatten_dotted_toml(raw)
   return out
 end
 
----THIS WILL CALL `os.exit(1)` IF AN NLS FILE CANNOT BE FETCHED.
+---Fetch and format the NLS file for a single schema as JSON.
+---@param s CodesettingsSchemaFile
+---@return string
+local function fetch_nls_json(s)
+  local content = BuildUtil.fetch(s.nls_url)
+  local nls_table = s.nls_url:match('%.toml$') and flatten_dotted_toml(BuildUtil.toml_to_table(content))
+    or vim.json.decode(content)
+
+  if type(nls_table) ~= 'table' then
+    error(('expected a JSON object, got %s'):format(type(nls_table)), 0)
+  end
+
+  return BuildUtil.json_format(nls_table)
+end
+
+---Fetch NLS data unless it already exists on disk (always when `force` is set).
+---Nothing is written to disk, so a failure leaves the existing files intact.
+---@param force boolean?
+---@return table<string, string> map of server name to formatted JSON
+local function collect_nls(force)
+  local schemas = BuildUtil.get_schemas()
+  local names = vim.tbl_keys(schemas)
+  table.sort(names)
+  local ret = {}
+  for _, name in ipairs(names) do
+    local s = schemas[name]
+    if s.nls_url and (force or not Util.exists(BuildUtil.nls_path(name))) then
+      print(('Generating NLS for %s'):format(name))
+      local ok, json = pcall(fetch_nls_json, s)
+      if not ok then
+        error(('Could not fetch NLS for %s (%s): %s'):format(name, s.nls_url, json), 0)
+      end
+      ret[name] = json
+    end
+  end
+  return ret
+end
+
 ---This is only meant to be called from a build script!
-function M.update_nls()
+---@param force boolean? fetch even if the NLS file already exists
+function M.update_nls(force)
   if #arg == 0 then
     error('This function is part of a build tool and should not be called directly!')
   end
 
-  local schemas = BuildUtil.get_schemas()
-  local names = vim.tbl_keys(schemas)
-  table.sort(names)
-  for _, name in ipairs(names) do
-    local s = schemas[name]
-    local nls_file = BuildUtil.nls_path(name)
-    if s.nls_url and not Util.exists(nls_file) then
-      print(('Generating NLS for %s'):format(name))
-      local ok, nls_table = pcall(function()
-        local content = BuildUtil.fetch(s.nls_url)
-        return s.nls_url:match('%.toml$') and flatten_dotted_toml(BuildUtil.toml_to_table(content))
-          or vim.json.decode(content)
-      end)
-
-      if ok and type(nls_table) == 'table' then
-        BuildUtil.write_file(nls_file, BuildUtil.json_format(nls_table))
-      else
-        print(('Warning: could not fetch/parse NLS for %s: %s'):format(name, tostring(nls_table)))
-        os.exit(1)
-      end
-    end
+  for name, json in pairs(collect_nls(force)) do
+    BuildUtil.write_file(BuildUtil.nls_path(name), json)
   end
 end
 
+---Fetch everything before deleting the existing files, so a failed fetch
+---(e.g. a transient HTTP 429) leaves the generated files untouched.
 function M.build()
   if #arg == 0 then
     error('This function is part of a build tool and should not be called directly!')
   end
+
+  local schemas = collect_schemas(true)
+  local nls = collect_nls(true)
+
   M.clean()
-  M.update_schemas()
-  M.update_nls()
+
+  for name, json in pairs(schemas) do
+    BuildUtil.write_file(BuildUtil.schema_path(name), json)
+  end
+  for name, json in pairs(nls) do
+    BuildUtil.write_file(BuildUtil.nls_path(name), json)
+  end
 end
 
 function M.clean()
