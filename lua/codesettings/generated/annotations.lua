@@ -30,6 +30,8 @@
 ---@class lsp.als.ProjectView
 -- Show all projects as a flat list instead of a hierarchy in the Project view.
 ---@field flatMode boolean?
+-- Nest source directories within each project in the Files layout. This also applies in Flat Mode.
+---@field hierarchicalDirectories boolean?
 -- Choose the layout of the Project view.
 -- 
 -- ```lua
@@ -25541,6 +25543,12 @@
 ---@field vBindShorthand boolean?
 
 ---@class lsp.volar.Server
+-- Style languages (the `lang` of `<style>` blocks, for example `scss`, `less`, `postcss` or `css`) that the built-in CSS service does not serve. Use it when another language server serves these blocks. For an excluded language, the built-in CSS service gives nothing in those blocks: completion, hover, diagnostics, navigation, rename, links, colors, folding and formatting. Formatting of those blocks is then the job of another tool. `v-bind()` in styles, the links between template classes and style blocks, and Emmet stay. Restart the extension host to apply a change.
+-- 
+-- ```lua
+-- default = {}
+-- ```
+---@field excludeStyleLanguages string[]?
 -- Configure the languages for which the extension should be activated.
 -- 
 -- ```lua
