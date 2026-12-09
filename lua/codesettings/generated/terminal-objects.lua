@@ -16,6 +16,7 @@ return {
   ["dart.getDartSdkCommand.env"] = true,
   ["dart.getFlutterSdkCommand.env"] = true,
   ["dart.mcpServerTools"] = true,
+  ["dart.testFileMappings"] = true,
   ["deno.env"] = true,
   ["deno.suggest.imports.hosts"] = true,
   ["dotnet.server.environmentVariables"] = true,
