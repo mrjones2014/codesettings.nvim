@@ -13,7 +13,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install Nix
-        uses: cachix/install-nix-action@v31
+        uses: cachix/install-nix-action@v32
       - name: panvimdoc
         uses: kdheepak/panvimdoc@main
         with:
