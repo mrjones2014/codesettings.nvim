@@ -9465,7 +9465,7 @@
 ---@field rootDir string?
 
 ---@class lsp.graphql.Graphql-config
--- optional .env load file path, if not the default. specify a relative path to the .env file to be loaded by dotenv module. you can also import dotenv in the config file.
+-- optional .env load file path, if not the default. specify a relative path to the .env file to be loaded by dotenv module. you can also load dotenv in a JS/TS config file, with a path resolved from the config file (not the working directory).
 ---@field dotEnvPath string?
 ---@field load lsp.graphql.Load?
 
@@ -26952,9 +26952,9 @@
 -- Naga version used for validation.
 -- 
 -- ```lua
--- default = "0.29"
+-- default = "0.31"
 -- ```
----@field version "0.28" | "0.29" | "0.30"?
+---@field version "0.29" | "0.30" | "0.31"?
 
 ---@class lsp.wgls_analyzer.External
 ---@field naga lsp.wgls_analyzer.Naga?
