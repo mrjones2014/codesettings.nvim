@@ -10088,6 +10088,18 @@
 -- default = true
 -- ```
 ---@field symbolsOn boolean?
+-- Enables cabal on file creation
+-- 
+-- ```lua
+-- default = true
+-- ```
+---@field willCreateFilesOn boolean?
+-- Enables cabal on file rename
+-- 
+-- ```lua
+-- default = true
+-- ```
+---@field willRenameFilesOn boolean?
 
 ---@class lsp.hie.Config
 -- Set path to 'cabal-fmt' executable
@@ -10445,6 +10457,20 @@
 -- default = true
 -- ```
 ---@field renameOn boolean?
+-- Enables rename on file rename
+-- 
+-- ```lua
+-- default = true
+-- ```
+---@field willRenameFilesOn boolean?
+
+---@class lsp.hie.Retrie
+-- Enables retrie plugin
+-- 
+-- ```lua
+-- default = true
+-- ```
+---@field globalOn boolean?
 
 ---@class lsp.hie.Config
 -- LSP semantic token type to use for typeclass methods
@@ -10588,6 +10614,7 @@
 ---@field pragmas-suggest lsp.hie.Pragmas-suggest?
 ---@field qualifyImportedNames lsp.hie.QualifyImportedNames?
 ---@field rename lsp.hie.Rename?
+---@field retrie lsp.hie.Retrie?
 ---@field semanticTokens lsp.hie.SemanticTokens?
 ---@field signatureHelp lsp.hie.SignatureHelp?
 ---@field splice lsp.hie.Splice?
@@ -10791,6 +10818,18 @@
 -- default = true
 -- ```
 ---@field symbolsOn boolean?
+-- Enables cabal on file creation
+-- 
+-- ```lua
+-- default = true
+-- ```
+---@field willCreateFilesOn boolean?
+-- Enables cabal on file rename
+-- 
+-- ```lua
+-- default = true
+-- ```
+---@field willRenameFilesOn boolean?
 
 ---@class lsp.hls.Config
 -- Set path to 'cabal-fmt' executable
@@ -11148,6 +11187,20 @@
 -- default = true
 -- ```
 ---@field renameOn boolean?
+-- Enables rename on file rename
+-- 
+-- ```lua
+-- default = true
+-- ```
+---@field willRenameFilesOn boolean?
+
+---@class lsp.hls.Retrie
+-- Enables retrie plugin
+-- 
+-- ```lua
+-- default = true
+-- ```
+---@field globalOn boolean?
 
 ---@class lsp.hls.Config
 -- LSP semantic token type to use for typeclass methods
@@ -11291,6 +11344,7 @@
 ---@field pragmas-suggest lsp.hls.Pragmas-suggest?
 ---@field qualifyImportedNames lsp.hls.QualifyImportedNames?
 ---@field rename lsp.hls.Rename?
+---@field retrie lsp.hls.Retrie?
 ---@field semanticTokens lsp.hls.SemanticTokens?
 ---@field signatureHelp lsp.hls.SignatureHelp?
 ---@field splice lsp.hls.Splice?
