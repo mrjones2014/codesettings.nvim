@@ -27003,12 +27003,6 @@
 -- ```
 ---@field parsing boolean?
 ---@field validation lsp.wgls_analyzer.Validation?
--- Naga version used for validation.
--- 
--- ```lua
--- default = "0.31"
--- ```
----@field version "0.29" | "0.30" | "0.31"?
 
 ---@class lsp.wgls_analyzer.External
 ---@field naga lsp.wgls_analyzer.Naga?
@@ -27025,14 +27019,6 @@
 -- default = true
 -- ```
 ---@field semanticErrors boolean?
-
----@class lsp.wgls_analyzer.Extensions
--- Whether to enable u64 and i64 scalar types.
--- 
--- ```lua
--- default = true
--- ```
----@field shaderInt64 boolean?
 
 ---@class lsp.wgls_analyzer.InlayHints
 -- Whether to show inlay hints.
@@ -27133,7 +27119,6 @@
 ---@class lsp.wgls_analyzer.Wgsl-analyzer
 ---@field cachePriming lsp.wgls_analyzer.CachePriming?
 ---@field diagnostics lsp.wgls_analyzer.Diagnostics?
----@field extensions lsp.wgls_analyzer.Extensions?
 -- Do not start wgsl-analyzer server when the extension is activated.
 ---@field initializeStopped boolean?
 ---@field inlayHints lsp.wgls_analyzer.InlayHints?
