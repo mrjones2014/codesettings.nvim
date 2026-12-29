@@ -17649,6 +17649,8 @@
 ---@field server "off" | "messages" | "verbose"?
 
 ---@class lsp.perlnavigator.Perlnavigator
+-- Run perl -c inside a bubblewrap (bwrap) sandbox with no network access and a read-only filesystem. Linux only, requires bwrap to be installed. Cannot be set per workspace.
+---@field bubblewrapEnabled boolean?
 -- Enable warnings using -Mwarnings command switch
 -- 
 -- ```lua
@@ -17719,7 +17721,7 @@
 -- default = "%m"
 -- ```
 ---@field perlcriticMessageFormat string?
--- Path to perl critic profile. Otherwise perlcritic itself will default to ~/.perlcriticrc. (no aliases, .bat files or ~/)
+-- Path to perl critic profile. Otherwise checks $PERLCRITIC, .perlcriticrc in the current directory, then ~/.perlcriticrc. (no aliases, .bat files or ~/)
 -- 
 -- ```lua
 -- default = ""
